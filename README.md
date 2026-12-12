@@ -75,18 +75,13 @@ If you are using `pip` + `requirements.txt` (if present in your repo):
 pip install -r requirements.txt
 ```
 
-### 4) Configure the database
+### 4) Configure your local environment
 
-By default, Django often uses SQLite for development. If your project is configured for MySQL by default and you want to run quickly on SQLite, update `storefont/settings.py`:
+SQLite is the default. Django creates the database locally on migration. Use synthetic accounts and keep local database and environment files outside Git.
 
-```py
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
-    }
-}
-```
+Set `DJANGO_SECRET_KEY` to a unique value in your private environment if you want sessions to survive restarts. When this variable is absent, each process generates its own development key.
+
+To use an existing MySQL database, set `DJANGO_DB_ENGINE=mysql`, `DJANGO_DB_NAME`, `DJANGO_DB_USER`, and `DJANGO_DB_PASSWORD` before migrating. `DJANGO_DB_HOST` and `DJANGO_DB_PORT` default to loopback and port 3306.
 
 ### 5) Run migrations and start the server
 
